@@ -364,7 +364,7 @@ impl SamlProvider for PingCredentialsProvider {
 
         debug!(
             "Issuing authentication request to Ping IdP using uri {} verify {}",
-            &url,
+            url,
             self.do_verify_ssl_cert(),
         );
         let response = session
@@ -377,10 +377,7 @@ impl SamlProvider for PingCredentialsProvider {
         debug!("Response code: {status_code}");
         let resp_text = response.text().await.unwrap();
         if status_code != 200 {
-            panic!(
-                "POST to {url} returned non-200 http status.\n{}",
-                &resp_text
-            );
+            panic!("POST to {url} returned non-200 http status.\n{}", resp_text);
         }
 
         parse_saml_assertion(&resp_text)

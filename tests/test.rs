@@ -117,7 +117,7 @@ fn test_redshift_connection_string_includes_cxprotocol() {
 /// environment variables. Skipped by default; run with:
 ///
 ///   HOST=... DATABASE=... USER=... PWD=... CLUSTER=... ROLE_ARN=... IDP_HOST=... \
-///     cargo test test_live_connection -- --ignored
+///     cargo test --features all test_live_connection -- --ignored
 #[test]
 #[ignore = "requires live credentials via environment variables"]
 #[cfg(feature = "read_sql")]

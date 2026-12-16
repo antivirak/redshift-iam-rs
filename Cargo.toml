@@ -20,9 +20,9 @@ anyhow = {
 }
 arrow = { version = "54", optional = true }
 
-aws-config = { version = "1", default-features = false, features = ["behavior-version-latest", "default-https-client", "rt-tokio"] }
+aws-config = { version = "1", default-features = false, features = ["behavior-version-latest", "default-https-client", "rt-tokio", "credentials-process", "sso"] }
 aws-credential-types = { version = "1", features = ["hardcoded-credentials"] }
-aws-sdk-redshift = { version = "1", default-features = false, features = ["behavior-version-latest"] }
+aws-sdk-redshift = { version = "1", default-features = false, features = ["behavior-version-latest", "default-https-client"] }
 aws-sdk-sts = { version = "1", default-features = false }
 
 base64 = "0"

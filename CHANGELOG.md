@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.3]
+
+### Changed
+
+- Added feature flags to aws sdk dependencies, updated crates.
+
 ## [0.3.2]
 
 ### Changed

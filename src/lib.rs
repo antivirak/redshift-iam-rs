@@ -227,9 +227,8 @@ fn get_redshift_from_uri(connection_uri: impl ToString) -> Result<Redshift, Reds
     }
     uri_str = uri_str.split_once("://").unwrap().1;
     let uri_str = format!("redshift://{uri_str}");
-    let redshift_url = reqwest::Url::parse(&uri_str).map_err(|e| {
-        RedshiftIamError::ParseError(format!("Invalid Redshift IAM URI: {e}"))
-    })?;
+    let redshift_url = reqwest::Url::parse(&uri_str)
+        .map_err(|e| RedshiftIamError::ParseError(format!("Invalid Redshift IAM URI: {e}")))?;
     let database = redshift_url.path().trim_start_matches("/");
 
     let params: HashMap<String, Cow<str>> = HashMap::from_iter(

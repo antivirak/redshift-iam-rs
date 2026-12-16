@@ -48,6 +48,8 @@ let (username, db_password) = IamProvider::new(
 let conn = Redshift::new(username, db_password, "my-cluster.example.com", None, "analytics");
 #[cfg(feature = "read_sql")]
 let batches = conn.execute("SELECT * FROM my_table LIMIT 10").unwrap();
+#[cfg(feature = "read_sql")]
+println!("{batches:?}");
 ```
 
 ## API
@@ -153,5 +155,5 @@ cargo test
 
 # Include the live integration test (requires env vars above)
 HOST=... DATABASE=... USER=... PWD=... CLUSTER=... ROLE_ARN=... IDP_HOST=... \
-  cargo test test_live_connection -- --ignored
+  cargo test --features all test_live_connection -- --ignored
 ```
